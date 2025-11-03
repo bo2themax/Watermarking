@@ -20,6 +20,7 @@
         p > * { vertical-align: middle }
 
         input#text { width: 100%; box-sizing: border-box; font-size: 16px; margin-bottom: 10px }
+        textarea#text { width: 100%; box-sizing: border-box; font-size: 16px; margin-bottom: 10px; min-height: 60px; resize: vertical; font-family: inherit; }
         input[type=range] { width: 200px; height: 18px; }
 
         canvas { box-sizing: border-box; width: 100%; border: 1px dashed #AAA; cursor: pointer }
@@ -34,7 +35,7 @@
 
         
         <label for="text">第二步：输入需要打水印的文字</label>
-        <p><input type="text" id="text" placeholder="请输入文字" autocomplete="off" maxlength="30">
+        <p><textarea id="text" placeholder="请输入文字" autocomplete="off"></textarea>
         
         <label for="color">颜色</label>
         <input type="color" id="color" pattern="#[0-9A-Fa-f]{6}" autocomplete="off" value="#0000FF"><br>

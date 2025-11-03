@@ -98,16 +98,30 @@ drawText = ->
     textCtx.fillStyle = makeStyle()
     textCtx.font = 'bold ' + textSize + 'px -apple-system,"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","WenQuanYi Micro Hei",sans-serif'
     
-    width = (textCtx.measureText input.text.value).width
+    # Split text by newlines to support multiline
+    lines = input.text.value.split '\n'
+    
+    # Calculate maximum width across all lines
+    maxWidth = 0
+    for line in lines
+        lineWidth = (textCtx.measureText line).width
+        maxWidth = lineWidth if lineWidth > maxWidth
+    
+    width = maxWidth
     step = Math.sqrt (Math.pow canvas.width, 2) + (Math.pow canvas.height, 2)
     margin = (textCtx.measureText '啊').width
 
     x = Math.ceil step / (width + margin)
     y = Math.ceil (step / (input.space.value * textSize)) / 2
 
+    lineHeight = textSize * 1.2
+    totalHeight = lines.length * lineHeight
+    
     for i in [-x..x]
         for j in [-y..y]
-            textCtx.fillText input.text.value, (width + margin) * i, input.space.value * textSize * j
+            for lineIndex in [0...lines.length]
+                yOffset = (lineIndex * lineHeight) - (totalHeight / 2) + lineHeight / 2
+                textCtx.fillText lines[lineIndex], (width + margin) * i, input.space.value * textSize * j + yOffset
     
     textCtx.restore()
     return
